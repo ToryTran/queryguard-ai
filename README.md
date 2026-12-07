@@ -17,3 +17,8 @@ Pre-flight SQL Cost Analyzer & AI Query Optimizer for Data Engineers (BigQuery, 
    ```bash
    python3 -m unittest -v test_queryguard.py
    ```
+
+## Need CI/CD PR Automation? (QueryGuard Pro Kit — $19 Lifetime)
+Automate SQL & Dataform (`.sqlx`) / dbt cost checks on every GitHub Pull Request with PR comments & `CRITICAL` merge blocking:
+- **[Get QueryGuard Pro Kit ($19 Lifetime on Polar.sh)](https://buy.polar.sh/polar_cl_ufaE5CqYoZYrJ4kZeGyKgQxdBIOVlbBapy1dA34ieEE)**
+
