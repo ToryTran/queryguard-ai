@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QueryGuard AI — SQL Cost & Optimization Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>QueryGuard AI</h1>
+        <p>Pre-flight SQL Cost Analyzer &amp; AI Query Optimizer for Data Engineers</p>
+      </div>
+      <div class="controls">
+        <span class="pill" id="provider-label">Built-in Heuristic Demo Mode</span>
+        <select id="dialect-select" aria-label="SQL Dialect">
+          <option value="BigQuery">BigQuery</option>
+          <option value="Snowflake">Snowflake</option>
+          <option value="PostgreSQL">PostgreSQL</option>
+        </select>
+        <select id="sample-select" aria-label="Sample Query">
+          <option value="bigquery_leak">Sample: Costly Scan + NOT IN</option>
+          <option value="cross_join">Sample: Cross Join + Wildcard</option>
+          <option value="clean_query">Sample: Clean Partitioned Query</option>
+        </select>
+        <button class="btn btn-primary" id="btn-analyze">Analyze &amp; Optimize</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Input SQL &amp; Schema</span>
+        </div>
+        <label class="label" for="sql-input">SQL Query</label>
+        <textarea id="sql-input" rows="9" placeholder="Paste your SQL query here..."></textarea>
+
+        <label class="label" for="schema-input">Table Schema (Optional)</label>
+        <textarea id="schema-input" rows="3" placeholder="e.g. events(event_id STRING, event_date DATE, revenue FLOAT64)"></textarea>
+
+        <label class="label" for="gemini-key">Optional Gemini API Key (BYOK — stays in your browser only)</label>
+        <div class="api-row">
+          <input id="gemini-key" type="password" placeholder="Leave blank for instant Offline Demo Mode" />
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Cost Risk &amp; AI Optimization</span>
+        </div>
+
+        <div class="risk-banner">
+          <strong id="risk-score">Cost Risk Score: 0/100</strong>
+          <span class="risk-badge risk-LOW" id="risk-badge">LOW</span>
+        </div>
+
+        <div id="findings-list"></div>
+
+        <label class="label">Optimized SQL Suggestion</label>
+        <pre class="code-out" id="rewritten-sql"></pre>
+
+        <div class="ai-box">
+          <strong style="color:#93c5fd;display:block;margin-bottom:4px;">AI Explanation</strong>
+          <span id="ai-explanation"></span>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="analyzer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
